@@ -1,5 +1,15 @@
 
 // =====================================
+// BACKEND URL (RENDER)
+// =====================================
+
+const API_URL = "https://deepika-portfolio-backend-new.onrender.com"
+
+// Example:
+// const API_URL = "https://deepika-portfolio-backend.onrender.com";
+
+
+// =====================================
 // 1. MOBILE NAVIGATION
 // =====================================
 
@@ -7,14 +17,17 @@ const menuIcon = document.getElementById("menuIcon");
 const navLinks = document.getElementById("navLinks");
 
 if (menuIcon && navLinks) {
+
     menuIcon.addEventListener("click", function () {
         navLinks.classList.toggle("active");
     });
 
     document.querySelectorAll(".nav-links a").forEach(function (link) {
+
         link.addEventListener("click", function () {
             navLinks.classList.remove("active");
         });
+
     });
 }
 
@@ -47,9 +60,7 @@ async function loadProjects() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/api/projects"
-        );
+        const response = await fetch(API_URL + "/api/projects");
 
         console.log("API Response Status:", response.status);
 
@@ -64,8 +75,10 @@ async function loadProjects() {
         projectContainer.innerHTML = "";
 
         if (projects.length === 0) {
+
             projectContainer.innerHTML =
                 "<p>No projects available.</p>";
+
             return;
         }
 
@@ -73,42 +86,50 @@ async function loadProjects() {
 
             // Create project card
             const card = document.createElement("div");
+
             card.className = "card project-card";
 
             // Project title
             const title = document.createElement("h3");
+
             title.textContent = project.title;
 
             // Project description
             const description = document.createElement("p");
+
             description.textContent = project.description;
 
             // Project technologies
             const technologies = document.createElement("p");
+
             technologies.className = "technologies";
 
             technologies.textContent =
                 "Technologies: " +
                 (project.technologies || []).join(", ");
 
-            // GitHub link
+            // Add elements to card
             card.appendChild(title);
             card.appendChild(description);
             card.appendChild(technologies);
 
+            // GitHub link
             if (project.githubLink) {
 
                 const github = document.createElement("a");
 
                 github.textContent = "View on GitHub";
+
                 github.href = project.githubLink;
+
                 github.target = "_blank";
+
                 github.rel = "noopener noreferrer";
 
                 card.appendChild(github);
             }
 
-            // Add card to project container
+            // Display card
             projectContainer.appendChild(card);
 
         });
@@ -120,7 +141,7 @@ async function loadProjects() {
         console.error("Project Loading Error:", error);
 
         projectContainer.innerHTML =
-            "<p>Unable to load projects. Please check your backend server.</p>";
+            "<p>Unable to load projects. Please try again later.</p>";
 
     }
 }
@@ -131,6 +152,7 @@ async function loadProjects() {
 // =====================================
 
 const contactForm = document.getElementById("contactForm");
+
 const formMessage = document.getElementById("formMessage");
 
 if (contactForm) {
@@ -148,6 +170,7 @@ if (contactForm) {
         if (!name || !email || !message) {
 
             formMessage.textContent = "Please fill in all fields.";
+
             formMessage.style.color = "red";
 
             return;
@@ -156,7 +179,7 @@ if (contactForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/contacts",
+                API_URL + "/api/contacts",
                 {
                     method: "POST",
 
@@ -165,15 +188,21 @@ if (contactForm) {
                     },
 
                     body: JSON.stringify({
+
                         name: name,
+
                         email: email,
+
                         message: message
+
                     })
                 }
             );
 
             if (!response.ok) {
+
                 throw new Error("Message could not be sent");
+
             }
 
             formMessage.textContent =
