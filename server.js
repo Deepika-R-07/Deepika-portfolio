@@ -1,4 +1,6 @@
-console.log("CORRECT SERVER.JS FILE IS RUNNING");
+
+console.log("DEEpIKA PORTFOLIO SERVER STARTING...");
+
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -15,17 +17,26 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Test Route
+// =====================================
+// 1. HOME ROUTE
+// =====================================
+
 app.get("/", (req, res) => {
     res.send("Deepika Portfolio Backend is Running!");
 });
 
-// Check Server Route
+// =====================================
+// 2. CHECK ROUTE
+// =====================================
+
 app.get("/check", (req, res) => {
     res.send("Correct Deepika Portfolio Server!");
 });
 
-// GET - Display All Projects
+// =====================================
+// 3. GET ALL PROJECTS
+// =====================================
+
 app.get("/api/projects", async (req, res) => {
     try {
         const projects = await Project.find();
@@ -33,6 +44,8 @@ app.get("/api/projects", async (req, res) => {
         res.status(200).json(projects);
 
     } catch (error) {
+        console.error("Project Fetch Error:", error.message);
+
         res.status(500).json({
             message: "Error fetching projects",
             error: error.message
@@ -40,7 +53,10 @@ app.get("/api/projects", async (req, res) => {
     }
 });
 
-// POST - Add New Project
+// =====================================
+// 4. ADD NEW PROJECT
+// =====================================
+
 app.post("/api/projects", async (req, res) => {
     try {
         const project = new Project(req.body);
@@ -53,6 +69,8 @@ app.post("/api/projects", async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Project Save Error:", error.message);
+
         res.status(400).json({
             message: "Error adding project",
             error: error.message
@@ -60,7 +78,10 @@ app.post("/api/projects", async (req, res) => {
     }
 });
 
-// POST - Save Contact Message
+// =====================================
+// 5. SAVE CONTACT MESSAGE
+// =====================================
+
 app.post("/api/contacts", async (req, res) => {
     try {
         const contact = new Contact(req.body);
@@ -73,6 +94,8 @@ app.post("/api/contacts", async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Contact Save Error:", error.message);
+
         res.status(400).json({
             message: "Error saving contact",
             error: error.message
@@ -80,8 +103,16 @@ app.post("/api/contacts", async (req, res) => {
     }
 });
 
-// Start Server After MongoDB Connection
+// =====================================
+// 6. CONNECT MONGODB AND START SERVER
+// =====================================
+
 const PORT = process.env.PORT || 5000;
+
+if (!process.env.MONGO_URI) {
+    console.error("ERROR: MONGO_URI is missing in environment variables.");
+    process.exit(1);
+}
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
@@ -94,5 +125,6 @@ mongoose.connect(process.env.MONGO_URI)
 
     })
     .catch((error) => {
-        console.log("MongoDB Connection Error:", error.message);
+        console.error("MongoDB Connection Error:", error.message);
+        process.exit(1);
     });
