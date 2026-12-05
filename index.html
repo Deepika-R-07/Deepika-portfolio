@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deepika Rajagopal | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                Deepika<span>.</span>
+            </a>
+
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle navigation">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+
+        <div class="home-content">
+
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Deepika Rajagopal</span></h1>
+
+            <h2>B.Tech Information Technology Student</h2>
+
+            <p>
+                Passionate about technology, programming and
+                developing innovative solutions. I enjoy
+                learning new technologies, solving problems
+                and building real-world applications.
+            </p>
+
+            <div class="home-buttons">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn outline">Contact Me</a>
+            </div>
+
+        </div>
+
+        <div class="home-image">
+            <img src="images/profile.jpg"
+                 alt="Deepika Rajagopal profile photo">
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="section">
+
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+
+            <p>
+                Hello! I'm Deepika Rajagopal, a third-year
+                B.Tech Information Technology student at
+                V.S.B. Engineering College, Karur.
+
+                I have a strong interest in software development,
+                web technologies, cloud computing and data analytics.
+
+                I enjoy exploring new technologies, improving
+                my programming skills and developing practical
+                projects that solve real-world problems.
+
+                I am a passionate learner who believes in
+                continuous improvement and professional growth.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Programming Languages</h3>
+                <p>Java</p>
+                <p>Python</p>
+                    </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>HTML</p>
+                <p>CSS</p>
+                <p>JavaScript</p>
+                <p>React</p>
+                <p>Spring Boot</p>
+                <p>Node.js</p>
+                <p>Express.js</p>
+            </div>
+
+            <div class="card">
+                <h3>Database</h3>
+                <p>MySQL</p>
+                <p>MongoDB</p>
+            </div>
+
+            <div class="card">
+                <h3>Tools & Platforms</h3>
+                <p>VS Code</p>
+                <p>Eclipse</p>
+                <p>GitHub</p>
+                <p>AWS</p>
+                <p>MongoDB Atlas</p>
+            </div>
+
+            <div class="card">
+                <h3>Other Skills</h3>
+                <p>Data Analytics</p>
+                <p>Machine Learning Basics</p>
+                <p>Problem Solving</p>
+                <p>REST API</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="card-container">
+
+            <div class="card education-card">
+
+                <h3>B.Tech - Information Technology</h3>
+
+                <p>V.S.B. Engineering College, Karur</p>
+
+                <p><strong>Year:</strong> III Year</p>
+
+                <p><strong>CGPA:</strong> 9.12</p>
+
+                <p><strong>Status:</strong> Currently Pursuing</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <!-- Projects are loaded dynamically from MongoDB -->
+        <div class="card-container" id="projectContainer">
+
+            <p>Loading projects...</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section">
+
+        <h2 class="section-title">My <span>Certifications</span></h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Python Foundation</h3>
+                <p>Infosys Springboard</p>
+                <p>Successfully Completed</p>
+            </div>
+
+            <div class="card">
+                <h3>Programming in Java</h3>
+                <p>NPTEL</p>
+                <p>Certification</p>
+            </div>
+
+            <div class="card">
+                <h3>AWS Certified Cloud Practitioner</h3>
+                <p>Amazon Web Services (AWS)</p>
+                <p>Cloud Computing Certification</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-content">
+
+            <p>I'd love to connect and discuss technology!</p>
+
+            <form id="contactForm">
+
+                <input type="text" id="name"
+                       placeholder="Your Name" required>
+
+                <input type="email" id="email"
+                       placeholder="Your Email" required>
+
+                <textarea id="message"
+                          placeholder="Your Message"
+                          required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+            <div class="social-links">
+
+                <a href="https://github.com/Deepika-R-07"
+                   target="_blank"
+                   rel="noopener noreferrer">GitHub</a>
+
+                <a href="https://www.linkedin.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">LinkedIn</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Deepika Rajagopal | All Rights Reserved
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
